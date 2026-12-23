@@ -1,0 +1,312 @@
+/* ==========================================================================
+   📸 MET4165 Project - Client-Facing & Landing Page Styles (client_style.css)
+   ========================================================================== */
+
+:root {
+    --bg-color: #050507;          /* 電影級極極深墨黑，代替死黑 */
+    --card-bg: rgba(22, 22, 26, 0.7); /* 半透明高奢玻璃卡片底色 */
+    --sidebar-bg: rgba(13, 13, 16, 0.85);
+    --text-main: #f5f5f7;          /* 仿 Apple 鈦金屬白 */
+    --text-muted: #86868b;         /* 高級呼吸感灰色 */
+    --accent-blue: #007aff;        /* 旗艦光學科技藍 */
+    --status-pending: #ff9500;     /* 霓虹琥珀橙 */
+    --status-shipped: #30d158;     /* 霓虹寶石綠 */
+    --border-color: rgba(255, 255, 255, 0.08); /* 隱形極細光學網格線 */
+    --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-family);
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden;
+    /* 💡 格局提升：背景隱隱約約透出暗色光學測量點陣，極具專業攝影感 */
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+/* ========== 歡迎頁面 ========== */
+.landing-body {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.85)), 
+                url('images/brands/landing_bg.jpg') no-repeat center center/cover;
+    height: 100vh; display: flex; justify-content: center; align-items: center;
+}
+.landing-container { text-align: center; animation: landingFadeIn 1.5s ease-out; }
+.landing-logo { font-size: 64px; font-weight: 900; letter-spacing: 14px; color: #fff; margin-bottom: 12px; text-transform: uppercase; }
+.landing-tagline { font-size: 14px; color: var(--text-muted); letter-spacing: 7px; margin-bottom: 44px; text-transform: uppercase; }
+.btn-enter {
+    display: inline-block; padding: 16px 48px; border: 1px solid rgba(255,255,255,0.8); color: #fff;
+    text-decoration: none; font-size: 13px; letter-spacing: 3px; font-weight: 600; border-radius: 4px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-enter:hover { background-color: #fff; color: #000; box-shadow: 0 0 30px rgba(255,255,255,0.45); }
+@keyframes landingFadeIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+
+/* ========== 頂部導航欄 ========== */
+.top-navbar {
+    height: 76px; background-color: rgba(5, 5, 7, 0.75) !important;
+    backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); /* iOS 頂級磨砂玻璃 */
+    border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 0 40px; position: fixed; top: 0; width: 100%; z-index: 1000;
+}
+.logo { font-size: 21px; font-weight: 800; letter-spacing: 2px; text-decoration: none; color: #ffffff; display: block; text-transform: uppercase; }
+.logo span { color: var(--accent-blue); font-size: 12px; font-weight: 400; letter-spacing: 0.5px; margin-left: 4px; }
+.client-nav ul { display: flex; list-style: none; gap: 36px; }
+.client-nav ul li a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.25s; letter-spacing: 0.5px; position: relative; padding: 6px 0; }
+.client-nav ul li a:hover, .client-nav ul li a.active { color: var(--text-main); }
+.client-nav ul li a:hover::after, .client-nav ul li a.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 1px; background: #fff; }
+.client-auth { display: flex; align-items: center; gap: 24px; }
+.btn-login { color: var(--text-main); text-decoration: none; font-size: 14px; border: 1px solid rgba(255,255,255,0.15); padding: 8px 20px; border-radius: 20px; transition: all 0.3s; }
+.btn-login:hover { background: #fff; color: #000; border-color: #fff; }
+.cart-icon { text-decoration: none; font-size: 20px; position: relative; }
+.cart-count { position: absolute; top: -6px; right: -10px; background-color: var(--accent-blue); color: white; font-size: 10px; padding: 2px 6px; border-radius: 20px; font-weight: 700; box-shadow: 0 0 10px rgba(0, 122, 255, 0.4); }
+
+/* ========== 主內容區 ========== */
+.client-content-wrapper { padding-top: 120px; padding-bottom: 80px; min-height: calc(100vh - 120px); }
+
+/* ========== 首頁區塊 ========== */
+.hero-section { position: relative; width: 100%; height: 82vh; overflow: hidden; border-radius: 0 0 24px 24px; }
+.hero-video { position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: auto; height: auto; transform: translate(-50%, -50%); object-fit: cover; z-index: 1; }
+.hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.55); z-index: 2; display: flex; justify-content: center; align-items: center; text-align: center; }
+.hero-content h1 { font-size: 58px; font-weight: 900; letter-spacing: 7px; margin-bottom: 16px; text-shadow: 0 4px 16px rgba(0,0,0,0.6); }
+.hero-content p { font-size: 18px; color: #d1d1d6; margin-bottom: 36px; font-weight: 300; }
+.btn-explore { display: inline-block; padding: 14px 40px; background-color: #fff; color: #000; text-decoration: none; font-weight: 600; letter-spacing: 1px; border-radius: 30px; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 4px 15px rgba(255,255,255,0.1); }
+.btn-explore:hover { background-color: var(--accent-blue); color: #fff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,122,255,0.3); }
+
+.section-title { text-align: center; margin: 88px 0 44px 0; }
+.section-title h2 { font-size: 34px; letter-spacing: 4px; margin-bottom: 10px; font-weight: 800; }
+.section-title p { color: var(--text-muted); font-size: 15px; font-weight: 300; }
+
+.brands-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 40px; margin-bottom: 80px; }
+.brand-card { position: relative; height: 420px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border-color); }
+.brand-bg-img { width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.brand-card:hover .brand-bg-img { transform: scale(1.06); }
+.brand-info { position: absolute; bottom: 0; left: 0; width: 100%; padding: 32px; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%); z-index: 2; }
+.brand-info h3 { font-size: 26px; margin-bottom: 6px; letter-spacing: 1px; font-weight: 700; }
+.brand-info p { color: #c7c7cc; font-size: 14px; margin-bottom: 18px; font-weight: 300; }
+.btn-brand { display: inline-block; color: #fff; text-decoration: none; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 4px; transition: all 0.3s; }
+.btn-brand:hover { color: var(--accent-blue); border-color: var(--accent-blue); }
+
+/* ========== 產品列表 ========== */
+.products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; padding: 0 40px; margin-bottom: 100px; }
+.product-card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); backdrop-filter: blur(10px); }
+.product-card:hover { transform: translateY(-6px); border-color: rgba(0,122,255,0.3); box-shadow: 0 20px 40px rgba(0,122,255,0.15); }
+/* 💡 影棚級環境背光調色，讓相機立體感爆棚 */
+.product-img { width: 100%; height: 250px; background: radial-gradient(circle at center, #1f1f27 0%, #09090d 100%); display: flex; justify-content: center; align-items: center; padding: 24px; overflow: hidden; }
+.product-img img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.product-card:hover .product-img img { transform: scale(1.06); }
+.product-details { padding: 24px; }
+.product-brand-tag { font-size: 11px; color: var(--accent-blue); text-transform: uppercase; font-weight: 700; letter-spacing: 1px; }
+.product-name { font-size: 17px; margin: 8px 0 14px 0; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.product-price { font-size: 19px; font-weight: 700; margin-bottom: 18px; color: #fff; }
+.btn-view { display: block; text-align: center; padding: 12px; background-color: rgba(255,255,255,0.03); color: var(--text-main); border: 1px solid var(--border-color); text-decoration: none; border-radius: 10px; font-size: 14px; font-weight: 600; transition: all 0.2s; }
+.product-card:hover .btn-view { background-color: var(--accent-blue); border-color: var(--accent-blue); color: #fff; box-shadow: 0 4px 12px rgba(0,122,255,0.25); }
+
+/* ========== 產品目錄頁 ========== */
+.catalog-container { display: flex; padding: 0 40px; gap: 32px; max-width: 1400px; margin: 0 auto; }
+.catalog-sidebar { width: 270px; background-color: var(--sidebar-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 28px; height: fit-content; backdrop-filter: blur(10px); }
+.catalog-sidebar h3 { font-size: 16px; margin-bottom: 24px; letter-spacing: 1px; font-weight: 700; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+.filter-group { margin-bottom: 28px; }
+.filter-group h4 { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+.filter-group label { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 14px; cursor: pointer; color: #d1d1d6; }
+.filter-group label input { accent-color: var(--accent-blue); }
+.catalog-main { flex: 1; }
+.catalog-header { margin-bottom: 28px; }
+.catalog-header h2 { font-size: 26px; margin-bottom: 6px; font-weight: 700; }
+
+/* ========== 產品詳情頁 ========== */
+.detail-container { padding: 0 40px; max-width: 1200px; margin: 0 auto; }
+.detail-main-info { display: flex; gap: 60px; margin-bottom: 60px; align-items: center; }
+.detail-gallery { flex: 1; text-align: center; }
+.main-image-holder { background: radial-gradient(circle at center, #24242f 0%, #0c0c10 100%); border: 1px solid var(--border-color); border-radius: 20px; padding: 40px; height: 450px; display: flex; justify-content: center; align-items: center; box-shadow: 0 12px 36px rgba(0,0,0,0.4); }
+.main-image-holder img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.main-image-holder img:hover { transform: scale(1.08); }
+.zoom-tip { color: var(--text-muted); font-size: 12px; margin-top: 14px; letter-spacing: 0.5px; }
+.detail-actions-box { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.detail-brand-tag { color: var(--accent-blue); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px; }
+.detail-actions-box h1 { font-size: 40px; margin: 0 0 12px 0; font-weight: 800; letter-spacing: -0.5px; }
+.detail-stock-status { font-size: 14px; margin-bottom: 24px; font-weight: 500; }
+.detail-price-tag { font-size: 36px; font-weight: 800; margin-bottom: 28px; color: #fff; font-family: monospace; }
+.detail-short-desc { color: #bcbcc2; line-height: 1.7; margin-bottom: 36px; font-size: 15px; }
+.btn-add-to-cart { background: linear-gradient(135deg, #007aff 0%, #0044ff 100%); color: white; border: none; padding: 18px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.3s; box-shadow: 0 6px 20px rgba(0,122,255,0.3); }
+.btn-add-to-cart:hover { transform: translateY(-1px); background: #0066cc; box-shadow: 0 8px 24px rgba(0,122,255,0.4); }
+
+/* ========== 購物車頁 ========== */
+.cart-container { display: flex; padding: 0 24px; gap: 40px; max-width: 1200px; margin: 0 auto !important; }
+.cart-main-list { flex: 2; background: var(--card-bg); border: 1px solid var(--border-color); padding: 36px; border-radius: 18px; box-shadow: 0 8px 32px rgba(0,0,0,0.2); backdrop-filter: blur(15px); }
+.cart-main-list h2 { font-size: 24px; margin-bottom: 28px; font-weight: 700; }
+.cart-table { width: 100%; border-collapse: collapse; text-align: left; }
+.cart-table th, .cart-table td { padding: 20px 16px; border-bottom: 1px solid var(--border-color); vertical-align: middle; }
+.cart-table th { color: var(--text-muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--border-color); }
+.cart-img-td img { width: 76px; height: 76px; object-fit: contain; border-radius: 8px; background: #121215; padding: 6px; border: 1px solid var(--border-color); }
+.cart-table h4 { font-size: 16px; color: #fff; font-weight: 600; }
+
+.quantity-cell { min-width: 130px; }
+.quantity-wrapper { display: flex; align-items: center; gap: 10px; }
+.btn-qty { background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); color: var(--text-main); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.btn-qty:hover { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
+.quantity-num { min-width: 36px; text-align: center; font-size: 15px; font-weight: 700; color: #fff; }
+
+.btn-remove { background: none; border: none; color: #ff453a; cursor: pointer; font-size: 13px; padding: 8px 14px; border-radius: 6px; transition: all 0.2s; font-weight: 500; }
+.btn-remove:hover { background: rgba(255, 69, 58, 0.12); }
+
+.cart-summary-sidebar { flex: 1; background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 18px; padding: 32px; height: fit-content; box-shadow: 0 8px 32px rgba(0,0,0,0.2); backdrop-filter: blur(15px); }
+.cart-summary-sidebar h3 { font-size: 18px; margin-bottom: 24px; font-weight: 700; letter-spacing: 0.5px; }
+.summary-row { display: flex; justify-content: space-between; margin-bottom: 18px; font-size: 14px; color: #d1d1d6; }
+.summary-row.total { font-size: 16px; font-weight: 700; align-items: center; margin-top: 12px; color: #fff; }
+.btn-checkout { background: linear-gradient(135deg, #30d158 0%, #2ea84e 100%); color: white; border: none; padding: 16px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 24px; transition: all 0.3s; box-shadow: 0 4px 15px rgba(48,209,88,0.25); }
+.btn-checkout:hover { transform: translateY(-1px); background: #2ea84e; box-shadow: 0 6px 20px rgba(48,209,88,0.35); }
+
+/* ========== 會員中心 ========== */
+.profile-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.profile-layout { display: flex; gap: 40px; margin-top: 32px; align-items: flex-start; }
+.profile-sidebar { width: 270px; background-color: var(--sidebar-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+.profile-menu { list-style: none; }
+.profile-menu li { margin-bottom: 6px; }
+.profile-menu li a { display: block; padding: 14px 20px; color: var(--text-muted); text-decoration: none; border-radius: 10px; font-size: 14px; font-weight: 500; transition: all 0.25s; }
+.profile-menu li.active a, .profile-menu li a:hover { background-color: var(--bg-color); color: var(--text-main); font-weight: 600; box-shadow: inset 4px 0 0 var(--accent-blue); }
+.profile-main-content { flex: 1; background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 44px; box-shadow: 0 8px 32px rgba(0,0,0,0.25); }
+
+/* 表單樣式 */
+.premium-form .form-section-title { font-size: 14px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 28px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); color: var(--text-main); text-transform: uppercase; }
+.form-group-row { display: flex; gap: 20px; }
+.form-field { flex: 1; display: flex; flex-direction: column; margin-bottom: 24px; text-align: left; }
+.form-field label { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; font-weight: 500; }
+.form-field input, .form-field textarea { width: 100%; padding: 14px 16px; background-color: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 10px; color: #fff; font-size: 14px; transition: all 0.3s; }
+.form-field input:focus, .form-field textarea:focus { border-color: var(--accent-blue); outline: none; box-shadow: 0 0 12px rgba(0, 122, 255, 0.25); }
+.form-field textarea { height: 100px; resize: none; line-height: 1.6; }
+.btn-save-profile { background-color: var(--accent-blue); color: white; border: none; padding: 14px 32px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,122,255,0.2); }
+.btn-save-profile:hover { background-color: #0066cc; transform: translateY(-1px); }
+
+/* 訂單列表表格 */
+.profile-main-content .admin-table { width: 100%; border-collapse: collapse; text-align: left; margin-top: 8px; }
+.profile-main-content .admin-table th, .profile-main-content .admin-table td { padding: 18px 16px; border-bottom: 1px solid var(--border-color); font-size: 14px; vertical-align: middle; }
+.profile-main-content .admin-table th { color: var(--text-muted); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 1.5px; border-bottom: 2px solid var(--border-color); }
+.profile-main-content .admin-table tr:hover td { background-color: rgba(255, 255, 255, 0.015); }
+
+/* 狀態標籤 */
+.status-badge { padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; display: inline-block; letter-spacing: 0.5px; }
+.status-pending { background-color: rgba(255, 149, 0, 0.12); color: #ff9500; }
+.status-shipped { background-color: rgba(48, 209, 88, 0.12); color: #30d158; }
+
+/* 頁尾 */
+.client-footer { padding: 48px 0; text-align: center; background-color: var(--sidebar-bg); border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 13px; }
+
+/* 載入動畫 */
+.spinner { width: 40px; height: 40px; border: 3px solid var(--border-color); border-top-color: var(--accent-blue); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 15px auto; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading { text-align: center; padding: 50px; color: var(--text-muted); font-size: 14px; }
+
+/* ========== 付款頁面 ========== */
+.payment-container { max-width: 520px; margin: 40px auto; background: var(--card-bg); padding: 44px; border-radius: 20px; border: 1px solid var(--border-color); box-shadow: 0 16px 40px rgba(0,0,0,0.3); backdrop-filter: blur(15px); }
+.payment-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; margin-bottom: 30px; }
+.payment-badge { font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; }
+.payment-amount { font-size: 20px; color: var(--accent-blue); font-weight: 700; font-family: monospace; }
+.payment-title { font-size: 22px; margin-bottom: 6px; color: #fff; font-weight: 700; }
+.payment-hint { color: var(--text-muted); font-size: 13px; margin-bottom: 24px; }
+.card-element { background: rgba(0,0,0,0.25); padding: 16px; border-radius: 10px; border: 1px solid var(--border-color); transition: border 0.3s; }
+.card-element:focus-within { border-color: var(--accent-blue); }
+.card-errors { color: #ff453a; font-size: 13px; margin-top: 12px; min-height: 20px; font-weight: 500; }
+.loading-view { text-align: center; padding: 40px; }
+.loading-view p { color: var(--text-muted); margin-top: 16px; font-size: 14px; }
+
+/* ========== 訂單覆核頁面 ========== */
+.pickup-notice { background: linear-gradient(135deg, rgba(0, 122, 255, 0.08) 0%, rgba(0, 68, 255, 0.01) 100%); border: 1px solid rgba(0, 122, 255, 0.25); border-radius: 14px; padding: 24px; margin-bottom: 32px; }
+.pickup-notice-title { color: #fff; font-size: 16px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.pickup-notice-text { font-size: 14px; line-height: 1.6; color: #d1d1d6; margin-bottom: 20px; }
+.pickup-highlight { color: var(--status-shipped); font-weight: 600; }
+.pickup-locations { margin-top: 8px; }
+.pickup-label { font-size: 13px; font-weight: 700; color: var(--text-main); margin-bottom: 14px; letter-spacing: 1px; text-transform: uppercase; text-align: left; }
+.pickup-options { display: flex; flex-wrap: wrap; gap: 16px; }
+.pickup-option { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 14px; padding: 14px 20px; cursor: pointer; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); flex: 1; min-width: 220px; text-align: left; }
+.pickup-option:hover { border-color: var(--accent-blue); background: rgba(0,122,255,0.06); box-shadow: 0 0 15px rgba(0,122,255,0.1); }
+.pickup-option input { accent-color: var(--accent-blue); width: 18px; height: 18px; margin: 0; cursor: pointer; }
+.pickup-name { font-weight: 700; font-size: 14px; color: #fff; margin-bottom: 3px; }
+.pickup-address { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+.summary-text { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 28px; text-align: left; }
+.confirm-checkbox { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; cursor: pointer; color: #e5e5ea; margin-bottom: 32px; line-height: 1.4; text-align: left; }
+.confirm-checkbox input { margin-top: 3px; cursor: pointer; accent-color: var(--accent-blue); }
+.product-name { font-weight: 600; font-size: 15px; color: #fff; }
+.product-subtotal { font-weight: 700; color: #fff; }
+.accessory-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.accessory-tag { background: rgba(255,255,255,0.06); padding: 3px 12px; border-radius: 20px; font-size: 11px; color: var(--text-muted); border: 1px solid var(--border-color); }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+/* ========== 訂單列表頁面 ========== */
+.order-card { background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 14px; padding: 24px; margin-bottom: 24px; text-align: left; transition: border 0.2s; }
+.order-card:hover { border-color: rgba(0,122,255,0.25); }
+.order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); }
+.order-id { font-weight: 700; color: var(--accent-blue); font-size: 15px; }
+.order-date { color: var(--text-muted); font-size: 13px; }
+.order-status { padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.status-paid { background: rgba(48, 209, 88, 0.15); color: #30d158; }
+.status-completed { background: rgba(48, 209, 88, 0.15); color: #30d158; }
+.order-items { margin: 18px 0; font-size: 14px; color: #e5e5ea; }
+.order-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.order-item:last-child { border-bottom: none; }
+.order-total { text-align: right; margin-top: 18px; padding-top: 12px; font-weight: 700; font-size: 17px; color: #fff; border-top: 1px solid var(--border-color); }
+.btn-view-order { display: inline-block; padding: 10px 20px; background: rgba(255,255,255,0.04); color: #fff; text-decoration: none; border-radius: 8px; font-size: 13px; margin-top: 14px; font-weight: 600; border: 1px solid var(--border-color); transition: all 0.2s; }
+.btn-view-order:hover { background: var(--accent-blue); border-color: var(--accent-blue); box-shadow: 0 4px 12px rgba(0,122,255,0.2); }
+.empty-orders { text-align: center; padding: 64px; color: var(--text-muted); font-size: 15px; }
+.loading-spinner { text-align: center; padding: 48px; }
+
+/* ========== 付款結果頁面 ========== */
+.result-wrapper { max-width: 650px; margin: 60px auto; text-align: center; background: var(--card-bg); border: 1px solid var(--border-color); padding: 60px 40px; border-radius: 20px; box-shadow: 0 16px 40px rgba(0,0,0,0.3); backdrop-filter: blur(15px); }
+.result-icon { width: 76px; height: 76px; border-radius: 50%; font-size: 32px; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px auto; font-weight: bold; }
+.success-icon { background: rgba(48, 209, 88, 0.12); color: var(--status-shipped); box-shadow: 0 0 25px rgba(48, 209, 88, 0.3); }
+.declined-icon { background: rgba(255, 69, 58, 0.12); color: #ff453a; box-shadow: 0 0 25px rgba(255, 69, 58, 0.3); }
+.pending-icon { background: rgba(255, 149, 0, 0.12); color: var(--status-pending); box-shadow: 0 0 25px rgba(255, 149, 0, 0.2); }
+.result-title { font-size: 32px; font-weight: 800; letter-spacing: 1px; margin-bottom: 12px; color: #fff; }
+.result-subtitle { font-weight: 600; font-size: 15px; margin-bottom: 24px; letter-spacing: 0.5px; }
+.result-subtitle.error { color: #ff453a; }
+.result-subtitle.warning { color: var(--status-pending); }
+.result-info { background: rgba(0,0,0,0.25); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; text-align: left; margin: 0 auto 40px auto; font-size: 14px; line-height: 1.6; max-width: 500px; }
+.result-info.error-info { border-color: rgba(255, 69, 58, 0.3); }
+.info-label { font-size: 11px; text-transform: uppercase; font-weight: 700; letter-spacing: 1px; color: var(--text-muted); }
+.info-label.error { color: #ff453a; }
+.info-content { margin-top: 8px; color: #f5f5f7; }
+.status-success { color: var(--status-shipped); font-weight: 600; }
+.result-actions { display: flex; gap: 16px; justify-content: center; }
+.btn-result { display: inline-block; padding: 14px 32px; font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 10px; transition: all 0.2s; cursor: pointer; }
+.btn-primary { background: linear-gradient(135deg, #007aff 0%, #0044ff 100%); color: #fff; box-shadow: 0 4px 12px rgba(0,122,255,0.2); }
+.btn-primary:hover { background: #0066cc; transform: translateY(-1px); }
+.btn-secondary { background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); color: var(--text-muted); }
+.btn-secondary:hover { border-color: #fff; color: #fff; }
+
+/* ========== 註冊頁面 ========== */
+.register-container { max-width: 440px; margin: 40px auto; padding: 44px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 18px; box-shadow: 0 12px 32px rgba(0,0,0,0.25); backdrop-filter: blur(15px); }
+.register-title { margin-bottom: 8px; letter-spacing: 1px; color: #fff; font-size: 26px; font-weight: 800; text-align: center; }
+.register-subtitle { color: var(--text-muted); font-size: 14px; margin-bottom: 32px; text-align: center; }
+.register-field { margin-bottom: 20px; display: flex; flex-direction: column; text-align: left; }
+.register-label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; font-weight: 500; }
+.register-input { width: 100%; padding: 12px 16px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: #fff; font-size: 14px; transition: border 0.2s; }
+.register-input:focus { outline: none; border-color: var(--accent-blue); box-shadow: 0 0 10px rgba(0,122,255,0.2); }
+.register-btn { margin-top: 12px; width: 100%; background: linear-gradient(135deg, #007aff 0%, #0044ff 100%); color: #fff; border: none; padding: 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 15px; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,122,255,0.2); }
+.register-btn:hover { background: #0066cc; transform: translateY(-1px); }
+.register-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.register-error { background: rgba(255, 69, 58, 0.1); color: #ff453a; padding: 12px; border-radius: 6px; margin-bottom: 20px; text-align: center; font-size: 13px; border: 1px solid rgba(255, 69, 58, 0.2); }
+.register-success { background: rgba(48, 209, 88, 0.1); color: #30d158; padding: 12px; border-radius: 6px; margin-bottom: 20px; text-align: center; font-size: 13px; border: 1px solid rgba(48, 209, 88, 0.2); }
+
+/* ========== 登入頁面 ========== */
+.login-body { height: 100vh; display: flex; justify-content: center; align-items: center; background: var(--bg-color); }
+.login-card { background: var(--card-bg); padding: 44px; border-radius: 18px; border: 1px solid var(--border-color); width: 100%; max-width: 420px; box-shadow: 0 16px 40px rgba(0,0,0,0.3); backdrop-filter: blur(15px); }
+.login-title { text-align: center; margin-bottom: 8px; color: #fff; font-size: 26px; letter-spacing: 3px; font-weight: 800; text-transform: uppercase; }
+.login-subtitle { text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 32px; }
+.login-error { background: rgba(255, 69, 58, 0.1); color: #ff453a; padding: 12px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-size: 13px; border: 1px solid rgba(255, 69, 58, 0.15); }
+.login-form { margin-bottom: 20px; }
+.login-field { margin-bottom: 20px; display: flex; flex-direction: column; text-align: left; }
+.login-label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; font-weight: 500; }
+.login-input { width: 100%; padding: 12px 16px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-main); font-size: 14px; transition: border 0.2s; }
+.login-input:focus { outline: none; border-color: var(--accent-blue); box-shadow: 0 0 10px rgba(0,122,255,0.2); }
+.login-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #007aff 0%, #0044ff 100%); color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 15px; transition: all 0.2s; box-shadow: 0 4px 12px rgba(0,122,255,0.2); }
+.login-btn:hover { background: #0066cc; transform: translateY(-1px); }
+.login-divider { text-align: center; color: var(--text-muted); font-size: 12px; margin: 24px 0; position: relative; }
+.login-divider::before, .login-divider::after { content: ''; position: absolute; top: 50%; width: calc(50% - 24px); height: 1px; background: var(--border-color); }
+.login-divider::before { left: 0; } .login-divider::after { right: 0; }
+.login-divider span { background: #121215; padding: 0 12px; color: var(--text-muted); }
+.google-login { display: flex; justify-content: center; margin-bottom: 20px; }
+.login-register { text-align: center; margin-top: 24px; font-size: 14px; color: var(--text-muted); }
+.register-link { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
+.register-link:hover { text-decoration: underline; }

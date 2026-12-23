@@ -1,0 +1,16 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+config/encryption_key.php
+
+# Dependencies
+vendor/
+stripe-php/
+node_modules/
+
+# Uploads / Runtime / OS
+uploads/
+*.log
+.DS_Store
+Thumbs.db
